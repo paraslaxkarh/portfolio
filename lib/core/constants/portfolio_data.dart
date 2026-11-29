@@ -9,7 +9,7 @@ class PortfolioData {
   static const String fullName = 'PARAS LAXKAR';
   static const String role = 'Senior Flutter Developer';
   static const String experienceBadge =
-      '5+ YEARS OF EXPERIENCE  ·  5M+ APP DOWNLOADS SHIPPED';
+      '6+ YEARS OF EXPERIENCE  ·  5M+ APP DOWNLOADS SHIPPED';
   static const String awakeningTagline = 'ENGINEERING THE UNIMAGINED.';
   static const String heroStatement =
       'Building and shipping production mobile and web applications at scale — from RCM World (5M+ downloads) to RCM POS (130K+ downloads).';
@@ -353,9 +353,9 @@ class PortfolioData {
       index: '05',
       code: 'ARTIFACT // AST-05',
       title: 'STAARAE',
-      subtitle: 'Astrology & Real-Time Consultation',
+      subtitle: 'Astrology & Consultation · 50K+ Play Store Downloads',
       description:
-          'Developed real-time chat and Q&A between users and astrologers, along with Kundli generation and secure PDF download.',
+          'Astrology platform with 50K+ downloads on Google Play Store, featuring real-time chat and Q&A between users and astrologers, Kundli generation, and secure PDF download.',
       contribution:
           'Real-time chat & Q&A workflows, Kundli chart generation, and secure PDF export.',
       technologies: [
@@ -368,6 +368,7 @@ class PortfolioData {
       accentColor: Color(0xFF7CA7FF),
       motif: ArtifactMotif.celestialKundli,
       caseStudyHighlights: [
+        'Achieved 50K+ downloads on Google Play Store.',
         'Real-time chat and Q&A connecting users with astrologers.',
         'Implemented Kundli generation and secure PDF download.',
       ],
