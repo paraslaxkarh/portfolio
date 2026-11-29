@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:portfolio/app/theme/app_theme.dart';
-import 'package:portfolio/core/responsive/responsive.dart';
+import 'package:portfolio/app/theme/digital_architecture_theme.dart';
+import 'package:portfolio/core/responsive/responsive_layout.dart';
 
-/// Smooth desktop custom cursor overlay that follows mouse pointers.
+/// Precision architectural reticle cursor on desktop mouse devices.
 class CustomCursor extends StatefulWidget {
   const CustomCursor({super.key, required this.child});
 
@@ -20,24 +20,25 @@ class _CustomCursorState extends State<CustomCursor> {
 
   @override
   Widget build(BuildContext context) {
-    if (Responsive.isMobile(context) || Responsive.reduceMotion(context)) {
+    if (ResponsiveLayout.isMobile(context) ||
+        ResponsiveLayout.reduceMotion(context)) {
       return widget.child;
     }
 
     return Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerHover: (event) {
-        if (event.kind == PointerDeviceKind.mouse) {
+      onPointerHover: (e) {
+        if (e.kind == PointerDeviceKind.mouse) {
           setState(() {
-            _position = event.position;
+            _position = e.position;
             _visible = true;
           });
         }
       },
-      onPointerMove: (event) {
-        if (event.kind == PointerDeviceKind.mouse) {
+      onPointerMove: (e) {
+        if (e.kind == PointerDeviceKind.mouse) {
           setState(() {
-            _position = event.position;
+            _position = e.position;
             _visible = true;
           });
         }
@@ -53,36 +54,31 @@ class _CustomCursorState extends State<CustomCursor> {
                 child: Stack(
                   children: [
                     AnimatedPositioned(
-                      duration: const Duration(milliseconds: 95),
+                      duration: const Duration(milliseconds: 85),
                       curve: Curves.easeOutCubic,
-                      left: _position.dx - (_pressed ? 14 : 18),
-                      top: _position.dy - (_pressed ? 14 : 18),
+                      left: _position.dx - (_pressed ? 12 : 16),
+                      top: _position.dy - (_pressed ? 12 : 16),
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 140),
-                        width: _pressed ? 28 : 36,
-                        height: _pressed ? 28 : 36,
+                        duration: const Duration(milliseconds: 120),
+                        width: _pressed ? 24 : 32,
+                        height: _pressed ? 24 : 32,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.electricBlueLight.withValues(alpha: 0.45),
-                            width: 1.2,
-                          ),
-                          color: AppColors.electricBlue.withValues(
-                            alpha: _pressed ? 0.12 : 0.04,
+                            color: ArchitectureColors.electricBlueSoft
+                                .withValues(alpha: 0.55),
+                            width: 1,
                           ),
                         ),
                       ),
                     ),
                     Positioned(
-                      left: _position.dx - 2.5,
-                      top: _position.dy - 2.5,
+                      left: _position.dx - 2,
+                      top: _position.dy - 2,
                       child: Container(
-                        width: 5,
-                        height: 5,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                        ),
+                        width: 4,
+                        height: 4,
+                        color: ArchitectureColors.warmWhite,
                       ),
                     ),
                   ],

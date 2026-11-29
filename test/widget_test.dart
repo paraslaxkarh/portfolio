@@ -8,32 +8,40 @@ void main() {
     VisibilityDetectorController.instance.updateInterval = Duration.zero;
   });
 
-  testWidgets('PortfolioApp renders and scrolls cleanly on desktop and mobile',
+  testWidgets('PARAS.EXE renders, skips intro, and scrolls cleanly on desktop and mobile',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(const PortfolioApp());
-    await tester.pump(const Duration(milliseconds: 1400));
+    await tester.pumpWidget(const ParasExeApp());
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('PARAS LAXKAR'), findsWidgets);
+    // Skip Digital Awakening intro
+    final skipBtn = find.text('SKIP INTRO');
+    if (skipBtn.evaluate().isNotEmpty) {
+      await tester.tap(skipBtn);
+    }
+    await tester.pump(const Duration(milliseconds: 1200));
 
-    // Scroll through Hero, About, Expertise, and Projects on desktop
+    expect(find.text('PARAS.EXE // ONLINE'), findsOneWidget);
+    expect(find.text('ENTER EXHIBITION'), findsOneWidget);
+
+    // Scroll through Enter My Mind, Engineering DNA, Projects, Evolution, Next Chapter
     final scrollable = find.byType(Scrollable).first;
-    await tester.fling(scrollable, const Offset(0, -1800), 1000);
+    await tester.fling(scrollable, const Offset(0, -2000), 1000);
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.fling(scrollable, const Offset(0, -2400), 1000);
+    await tester.fling(scrollable, const Offset(0, -2600), 1000);
     await tester.pump(const Duration(milliseconds: 500));
 
-    // Resize to mobile viewport and scroll through Experience & Contact
+    // Switch to mobile viewport and scroll through mobile exhibition & footer
     tester.view.physicalSize = const Size(390, 844);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.segment_rounded), findsOneWidget);
 
-    await tester.fling(scrollable, const Offset(0, -3500), 1000);
+    await tester.fling(scrollable, const Offset(0, -3200), 1000);
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.fling(scrollable, const Offset(0, -3500), 1000);
+    await tester.fling(scrollable, const Offset(0, -3200), 1000);
     await tester.pump(const Duration(milliseconds: 500));
   });
 }

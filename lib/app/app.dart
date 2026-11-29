@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/app/theme/app_theme.dart';
-import 'package:portfolio/features/home/presentation/home_page.dart';
+import 'package:portfolio/app/paras_exe_experience.dart';
+import 'package:portfolio/app/theme/digital_architecture_theme.dart';
 
-class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({super.key});
+class ParasExeApp extends StatelessWidget {
+  const ParasExeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Paras Laxkar — Senior Flutter Developer',
+      title: 'PARAS.EXE — Paras Laxkar | Senior Flutter Developer',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: const HomePage(),
+      theme: DigitalArchitectureTheme.theme,
+      home: const ParasExeExperience(),
     );
   }
 }
