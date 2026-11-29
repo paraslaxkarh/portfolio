@@ -15,8 +15,8 @@ class AppConstants {
   static const String email = 'Paraslaxkarh@gmail.com';
   static const String emailUrl = 'mailto:Paraslaxkarh@gmail.com';
   static const String linkedInUrl = 'https://www.linkedin.com/in/paras-laxkarh';
-  static const String gitHubUrl = 'https://github.com/paras-laxkar';
-  static const String portfolioUrl = 'https://paraslaxkar.dev';
+  static const String gitHubUrl = 'https://github.com/paraslaxkarh';
+  static const String portfolioUrl = 'https://paraslaxkarh.github.io/portfolio/';
   static const String resumeUrl = 'Paras_Laxkar_Resume.pdf';
 
   static const List<String> aboutParagraphs = [
